@@ -1,3 +1,5 @@
+
+
 /****************************************************************************
 
     PROGRAM: SSAVER.C     
@@ -9,14 +11,21 @@
 
 #include <windows.h>            /* required for all Windows applications */
 #include <scrnsave.h>
-#include <stdlib.h>
+//#include <stdlib.h>
+#include <commctrl.h>
 
+#include "ssaver.h"
 #include "doframe.h"
 #include "resource.h"
 
+#define REGSTR_PATH_CONFIG  ("Software\\GPL\\BeforeDark\\Bouncy Ball Saver")
 
-//HANDLE hInst;                   /* current instance              */
+
 UINT wTimer = 0;    // Timer id
+HWND hwndSpeed = 0;
+class TSaverSettings; TSaverSettings *ss=NULL;
+
+
 
 
 /*
@@ -37,10 +46,26 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 {
     switch(Msg)
     {
+
+		case WM_INITDIALOG :
+		InitSS();
+
+		 //how many positions (counting from 0)
+		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 2));
+		  //Sets the initial position
+		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
+
+		  CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );
+
+		  return FALSE;
+
         case WM_COMMAND:
 			switch(LOWORD(wParam))
             {
-                case IDOK:  // Exit the dialog
+                case IDOK:  // Save and exit the dialog
+					ss->iSpeed = SendDlgItemMessage ( hWnd, IDC_SPEED, TBM_GETPOS, 0, 0 );
+					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
+					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
 				case IDCANCEL:  // Exit the dialog
                 case IDC_EXIT:
 					EndDialog(hWnd, 42);
@@ -55,6 +80,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
     return TRUE;
 }
 
+
 				       
 /****************************************************************************
 
@@ -68,9 +94,12 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 {                
 	switch (msg) {
 
+	case WM_CREATE:
+		InitSS();
+
 	case WM_TIMER:
         // Show a frame of our animation
-		DrawFrame(hWnd);
+		DrawFrame(hWnd, ss);
 		return 0;
 	
     case WM_ERASEBKGND:        
@@ -88,4 +117,11 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
     }  
     
     return DefScreenSaverProc(hWnd, msg, wParam, lParam); 
+}
+
+void InitSS(){
+		if(ss==NULL){
+			ss=new TSaverSettings();
+			ss->ReadConfigRegistry(REGSTR_PATH_CONFIG);
+		}
 }

@@ -43,7 +43,7 @@ RSC=rc.exe
 # PROP Ignore_Export_Lib 0
 # PROP Target_Dir ""
 # ADD BASE CPP /nologo /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /YX /FD /c
-# ADD CPP /nologo /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /YX /FD /c
+# ADD CPP /nologo /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /FR /YX /FD /c
 # ADD BASE MTL /nologo /D "NDEBUG" /mktyplib203 /win32
 # ADD MTL /nologo /D "NDEBUG" /mktyplib203 /win32
 # ADD BASE RSC /l 0x409 /d "NDEBUG"
@@ -93,10 +93,32 @@ LINK32=link.exe
 # Begin Source File
 
 SOURCE=.\DOFRAME.cpp
+
+!IF  "$(CFG)" == "BouncySS - Win32 Release"
+
+!ELSEIF  "$(CFG)" == "BouncySS - Win32 Debug"
+
+# ADD CPP /FR
+
+!ENDIF 
+
 # End Source File
 # Begin Source File
 
 SOURCE=.\SSAVER.cpp
+
+!IF  "$(CFG)" == "BouncySS - Win32 Release"
+
+!ELSEIF  "$(CFG)" == "BouncySS - Win32 Debug"
+
+# ADD CPP /FR
+
+!ENDIF 
+
+# End Source File
+# Begin Source File
+
+SOURCE=.\TSaverSettings.cpp
 # End Source File
 # End Group
 # Begin Group "Header Files"
@@ -105,6 +127,14 @@ SOURCE=.\SSAVER.cpp
 # Begin Source File
 
 SOURCE=.\DOFRAME.H
+# End Source File
+# Begin Source File
+
+SOURCE=.\ssaver.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\tsaversettings.h
 # End Source File
 # End Group
 # Begin Group "Resource Files"

@@ -1,7 +1,12 @@
 #include <windows.h>
-#include <stdlib.h>
 #include <scrnsave.h>
 #include <commctrl.h>
+
+#include "TSaverSettings.h"
+
+#define szAppName	"Bouncy 1.0"
+#define szAuthor	"Written by Chris Arrowood, © 2003"
+#define szPreview	"Bouncy Ball 1.0"
 
 
 HBITMAP hbmBall, hbmMask;
@@ -11,9 +16,10 @@ int ballX =0;
 int ballY = 0;
 
 int deltaValue = 4;
-int deltaX = 4;
-int deltaY = 4;
+int deltaX = 0;
+int deltaY = 0;
 bool bGraphicsLoaded = false;
+;
 
 // A simple routine to draw something on the screen
 void PrintError(HWND hWnd, char szErrText[])
@@ -36,6 +42,19 @@ void PrintError(HWND hWnd, char szErrText[])
 
 }
 
+void SetSpeed(int iSpeed){
+
+	deltaValue = 2 * (iSpeed+1);
+
+	if (fChildPreview){
+		deltaValue = deltaValue/2;
+	}
+	//we should never change these values outside of UpdateBall unless they
+	//have not yet been set
+	if (deltaX==0) deltaX = deltaValue;
+	if (deltaY==0) deltaY = deltaValue;
+	
+}
 
 void EraseBall(HWND hwnd, HDC hdc) {
 	RECT rc;
@@ -85,7 +104,7 @@ void UpdateBall(HWND hwnd) {
 
 
 // Draw my screensaver to the screen here
-void DrawFrame(HWND hWnd)
+void DrawFrame(HWND hWnd, TSaverSettings *ss)
 {
 	InitCommonControls();
 	HDC hDC = GetDC(hWnd); // Get the DC for the window
@@ -94,7 +113,6 @@ void DrawFrame(HWND hWnd)
 	//hMainInstance is also declared there
 	if(!bGraphicsLoaded){
 		if (fChildPreview){
-			//deltaValue = deltaValue/4;
 			hbmBall = LoadBitmap(hMainInstance, "SMALLBALLBMP");
 			hbmMask = LoadBitmap(hMainInstance, "SMALLMASKBMP");
 			bGraphicsLoaded = true;
@@ -118,9 +136,17 @@ void DrawFrame(HWND hWnd)
     // If we didn't get a DC for the window then bail
     if (!hDC)
         return;
-     
+	
+	if(ss->bShowConfig){
+		SetBkColor(hDC, RGB(0, 0, 0));
+		SetTextColor(hDC, RGB(120, 120, 120));
+		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - 40, szAppName, strlen(szAppName));
+		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - 25, szAuthor, strlen(szAuthor));
+	}
+
 	if (hbmBall && hbmMask) {
 
+		SetSpeed(ss->iSpeed);
 		EraseBall(hWnd, hDC);
 		UpdateBall(hWnd);
 		DrawBall(hDC);
@@ -130,3 +156,5 @@ void DrawFrame(HWND hWnd)
 	
     ReleaseDC(hWnd, hDC);
 }     
+
+

@@ -85,18 +85,21 @@ IDI_ICON1               ICON    DISCARDABLE     "ball.ico"
 
 DLG_SCRNSAVECONFIGURE DIALOG DISCARDABLE  0, 0, 186, 246
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Dialog"
+CAPTION "Configuration"
 FONT 8, "MS Sans Serif"
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,14,216,50,14
     PUSHBUTTON      "Cancel",IDCANCEL,115,217,50,14
-    LTEXT           "This is some test text.",IDC_STATIC,28,42,151,8
-    CONTROL         "Slider1",IDC_SLIDER1,"msctls_trackbar32",TBS_BOTH | 
-                    TBS_NOTICKS | WS_TABSTOP,20,58,141,15
+    LTEXT           "Slow",IDC_STATIC,24,24,23,8
     GROUPBOX        "About",IDC_STATIC,13,84,159,128
     GROUPBOX        "Controls",IDC_STATIC,13,13,157,70
     EDITTEXT        IDC_EDIT1,19,97,145,109,ES_MULTILINE | ES_AUTOVSCROLL | 
                     ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Fast",IDC_STATIC,137,24,23,8
+    CONTROL         "Show Info",IDC_SHOWINFO,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,23,55,48,10
+    CONTROL         "Slider1",IDC_SPEED,"msctls_trackbar32",TBS_BOTH | 
+                    WS_TABSTOP,29,34,127,15
 END
 
 
@@ -143,15 +146,15 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "Comments", "\0"
-            VALUE "CompanyName", "Home\0"
-            VALUE "FileDescription", "BouncySS\0"
+            VALUE "CompanyName", "open source\0"
+            VALUE "FileDescription", "Before Dark Bouncy screen saver\0"
             VALUE "FileVersion", "1, 0, 0, 1\0"
-            VALUE "InternalName", "BouncySS\0"
+            VALUE "InternalName", "Bouncy Screensaver\0"
             VALUE "LegalCopyright", "Copyright © 2003\0"
             VALUE "LegalTrademarks", "\0"
             VALUE "OriginalFilename", "BouncySS.scr\0"
             VALUE "PrivateBuild", "\0"
-            VALUE "ProductName", "Home BouncySS\0"
+            VALUE "ProductName", "Before Dark\0"
             VALUE "ProductVersion", "1, 0, 0, 1\0"
             VALUE "SpecialBuild", "\0"
         END
@@ -172,7 +175,7 @@ END
 
 STRINGTABLE DISCARDABLE 
 BEGIN
-    IDS_SSNAME              "Bouncy screen saver"
+    1                       "Bouncy screen saver"
 END
 
 #endif    // English (U.S.) resources
