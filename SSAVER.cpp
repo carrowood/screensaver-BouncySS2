@@ -41,6 +41,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 			switch(LOWORD(wParam))
             {
                 case IDOK:  // Exit the dialog
+				case IDCANCEL:  // Exit the dialog
                 case IDC_EXIT:
 					EndDialog(hWnd, 42);
 					break;
