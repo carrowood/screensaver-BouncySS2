@@ -64,7 +64,7 @@ Section "bouncy.scr" SecCopyUI
   File ".\release\BouncySS.scr"
 
   SetOutPath "$INSTDIR"
-  File ".\source.zip"
+  File ".\BouncySS.zip"
   
   ;Store install folder
   WriteRegStr HKCU "Software\${MUI_PRODUCT}" "" $INSTDIR
@@ -75,10 +75,10 @@ Section "bouncy.scr" SecCopyUI
 SectionEnd
 
 
-Section "source.zip" SecCopySource
+Section "BouncySS.zip" SecCopySource
 
   SetOutPath "$INSTDIR"
-  File ".\source.zip"
+  File ".\BouncySS.zip"
 
 SectionEnd
 

@@ -6,7 +6,7 @@
 
 #define szAppName	"Bouncy 1.0"
 #define szAuthor	"Written by Chris Arrowood, © 2003"
-#define szPreview	"Bouncy Ball 1.0"
+#define szPreview	"Bouncy Ball 0.2"
 
 
 HBITMAP hbmBall, hbmMask;
