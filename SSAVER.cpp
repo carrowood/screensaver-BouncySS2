@@ -51,7 +51,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 		InitSS();
 
 		 //how many positions (counting from 0)
-		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 3));
+		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 9));
 		  //Sets the initial position
 		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
 
@@ -107,7 +107,8 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
         srand(GetTickCount());
 		
 		// Tell windows to send us timer messages at 50ms intervals
-        wTimer = SetTimer(hWnd, 0, 0, NULL);  
+        //wTimer = SetTimer(hWnd, 0, 0, NULL);  
+		wTimer = SetTimer(hWnd, 0, SetSpeed(ss->iSpeed), NULL);
 		break;       
 
     case WM_DESTROY:            /* message: window being destroyed */

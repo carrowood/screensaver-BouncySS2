@@ -16,8 +16,8 @@ int ballX =0;
 int ballY = 0;
 
 int deltaValue = 4;
-int deltaX = 0;
-int deltaY = 0;
+int deltaX = 4;
+int deltaY = 4;
 bool bGraphicsLoaded = false;
 ;
 
@@ -42,18 +42,40 @@ void PrintError(HWND hWnd, char szErrText[])
 
 }
 
-void SetSpeed(int iSpeed){
+void SetBallSpeed(int iSpeed){
 
-	deltaValue = 2 * (iSpeed+1);
+	deltaValue = 1 * (iSpeed+1);
 
 	if (fChildPreview){
-		deltaValue = deltaValue/2;
+		if(deltaValue>1){
+			deltaValue = deltaValue/2;
+		}
 	}
-	//we should never change these values outside of UpdateBall unless they
-	//have not yet been set
-	if (deltaX==0) deltaX = deltaValue;
-	if (deltaY==0) deltaY = deltaValue;
+	if(deltaX<0){
+		deltaX = deltaValue * (-1);
+	}else{
+		deltaX = deltaValue;
+	}
+	if(deltaY<0){
+		deltaY = deltaValue * (-1);
+	}else{
+		deltaY = deltaValue;
+	}
+}
+
+//sets the timer value
+int SetSpeed(int iSpeedValue){
+	int milliSecs;
+	int iSpeed = (((iSpeedValue+1)-6)) * (-1);
+	milliSecs = iSpeed * 2;
+
+	if (fChildPreview){
+		milliSecs = milliSecs/2;
+	}
 	
+	SetBallSpeed(iSpeedValue);
+
+	return milliSecs;
 }
 
 void EraseBall(HWND hwnd, HDC hdc) {
@@ -146,7 +168,7 @@ void DrawFrame(HWND hWnd, TSaverSettings *ss)
 
 	if (hbmBall && hbmMask) {
 
-		SetSpeed(ss->iSpeed);
+		//SetSpeed(ss->iSpeed);
 		EraseBall(hWnd, hDC);
 		UpdateBall(hWnd);
 		DrawBall(hDC);
