@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <scrnsave.h>
 
-#include "C:\temp\VSS\Home\screensavers\BeforeDark\BouncySS\resource.h"
+
 
 HBITMAP hbmBall, hbmMask;
 BITMAP bm;
