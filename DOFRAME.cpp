@@ -4,9 +4,9 @@
 
 #include "TSaverSettings.h"
 
-#define szAppName	"Bouncy 1.0"
+#define szAppName	"Bouncy 0.2"
 #define szAuthor	"Written by Chris Arrowood, © 2003"
-#define szPreview	"Bouncy Ball 0.2"
+#define szPreview	"Bouncy Ball"
 
 
 HBITMAP hbmBall, hbmMask;
