@@ -1,5 +1,5 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Developer Studio generated include file.
+// Microsoft Visual C++ generated include file.
 // Used by resource.rc
 //
 #define IDI_ICON1                       129
@@ -19,6 +19,8 @@
 #define IDC_EDIT1                       1022
 #define IDC_CHECK1                      1023
 #define IDC_SHOWINFO                    1023
+#define IDC_SHOWINFO2                   1024
+#define IDC_SHOWPOSITION                1024
 #define DLG_SCRNSAVECONFIGURE           2003
 
 // Next default values for new objects

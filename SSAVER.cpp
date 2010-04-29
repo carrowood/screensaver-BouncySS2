@@ -55,6 +55,8 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 		  //Sets the initial position
 		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
 
+		  CheckDlgButton ( hWnd, IDC_SHOWPOSITION, ss->bShowPosition ? BST_CHECKED : BST_UNCHECKED );
+
 		  CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );
 
 		  return FALSE;
@@ -64,6 +66,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
             {
                 case IDOK:  // Save and exit the dialog
 					ss->iSpeed = SendDlgItemMessage ( hWnd, IDC_SPEED, TBM_GETPOS, 0, 0 );
+					ss->bShowPosition = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWPOSITION ));
 					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
 					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
 				case IDCANCEL:  // Exit the dialog
@@ -91,7 +94,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 ****************************************************************************/
 
 LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
-{                
+{   
 	switch (msg) {
 
 	case WM_CREATE:
@@ -107,7 +110,7 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 		SetBallSpeed(ss->iSpeed);
 
 		// Tell windows to send us timer messages at 50ms intervals
-        wTimer = SetTimer(hWnd, 0, 0, NULL);  
+        wTimer = SetTimer(hWnd, 0, 300-((ss->iSpeed +1)*25), NULL);  
 		break;       
 
     case WM_DESTROY:            /* message: window being destroyed */

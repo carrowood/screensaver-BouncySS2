@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <scrnsave.h>
 #include <commctrl.h>
-
+#include <stdio.h>
 #include "TSaverSettings.h"
 
 #define szAppName	"Bouncy 0.3"
@@ -40,6 +40,17 @@ void PrintError(HWND hWnd, char szErrText[])
 	DrawText(hDC, szErrText, -1, &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
 	DeleteDC(hDC);
 
+}
+
+void PrintCoordinates(HDC hDC, bool bShowConfigEnabled){
+		char str[50];
+		int iPosition = 25;
+		if(bShowConfigEnabled) iPosition = 55;
+		sprintf(str, "%d,%d; Offset X,Y=%d,%-10d", ballX, ballY, deltaX, deltaY); 
+
+		SetBkColor(hDC, RGB(0, 0, 0));
+		SetTextColor(hDC, RGB(120, 120, 120));
+		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - iPosition, str, strlen(str));
 }
 
 void SetBallSpeed(int iSpeed){
@@ -85,6 +96,21 @@ void DrawBall(HDC hdc) {
 	DeleteDC(hdcMemory);
 }
 
+int CalculateRandomOffSet(int iOrigValue){
+	// Seed the random number generator
+    srand(GetTickCount());
+
+	int i_rand = (rand() % 49-24); //creates a random number tween -25 and 25
+
+	//only occasionally return a random, not every time; this lessens the unpredictability
+	//but still makes sure that the ss covers the whole screen eventaully
+	if ( i_rand > 5 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
+		return i_rand;
+	}else{
+		return iOrigValue;
+	}
+}
+
 void UpdateBall(HWND hwnd) {
 	RECT rc;
 	GetClientRect(hwnd, &rc);
@@ -92,28 +118,26 @@ void UpdateBall(HWND hwnd) {
 	ballX += deltaX;
 	ballY += deltaY;
 
-	// Seed the random number generator
-    srand(GetTickCount());
-
 	if (ballX < 0) {
 		ballX = 0;
 		deltaX = deltaValue;
-		deltaY = (rand()%5)-1;  //adds unpredictability to the balls "bounce"; Makes sure the ss covers the whole screen eventaully
+		deltaY = CalculateRandomOffSet(deltaY);  //adds unpredictability to the balls "bounce"; 
 	} else if (ballX + bm.bmWidth > rc.right) {
 		ballX = rc.right - bm.bmWidth;
 		deltaX = -deltaValue;
+		deltaY = CalculateRandomOffSet(deltaY);  //adds unpredictability to the balls "bounce"; 
 	}
 
 	if (ballY < 0) {
 		ballY = 0;
 		deltaY = deltaValue;
-		deltaX = (rand()%5)-1;	//see note above re unpredictability
+		deltaX = CalculateRandomOffSet(deltaX);	//see note above re unpredictability
 	} else if (ballY + bm.bmHeight > rc.bottom) {
 		ballY = rc.bottom - bm.bmHeight;
 		deltaY = -deltaValue;
+		deltaX = CalculateRandomOffSet(deltaX);	//see note above re unpredictability
 	}
 }
-
 
 // Draw my screensaver to the screen here
 void DrawFrame(HWND hWnd, TSaverSettings *ss)
@@ -155,6 +179,8 @@ void DrawFrame(HWND hWnd, TSaverSettings *ss)
 		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - 40, szAppName, strlen(szAppName));
 		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - 25, szAuthor, strlen(szAuthor));
 	}
+
+	if(ss->bShowPosition) PrintCoordinates(hDC,ss->bShowConfig);
 
 	if (hbmBall && hbmMask) {
 
