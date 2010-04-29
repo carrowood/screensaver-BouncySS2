@@ -1,7 +1,7 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 9.00
-# Visual Studio 2005
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BouncySS", "BouncySS.vcproj", "{A8E09439-15CA-4F4E-B246-CB977C8BE070}"
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BouncySS", "BouncySS.vcxproj", "{A8E09439-15CA-4F4E-B246-CB977C8BE070}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

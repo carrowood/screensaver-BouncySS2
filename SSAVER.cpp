@@ -103,12 +103,11 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 		return 0;
 	
     case WM_ERASEBKGND:        
-		// Seed the random number generator
-        srand(GetTickCount());
 		
+		SetBallSpeed(ss->iSpeed);
+
 		// Tell windows to send us timer messages at 50ms intervals
-        //wTimer = SetTimer(hWnd, 0, 0, NULL);  
-		wTimer = SetTimer(hWnd, 0, SetSpeed(ss->iSpeed), NULL);
+        wTimer = SetTimer(hWnd, 0, 0, NULL);  
 		break;       
 
     case WM_DESTROY:            /* message: window being destroyed */

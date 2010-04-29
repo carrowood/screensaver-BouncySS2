@@ -4,8 +4,8 @@
 
 #include "TSaverSettings.h"
 
-#define szAppName	"Bouncy 0.2"
-#define szAuthor	"Written by Chris Arrowood, © 2003"
+#define szAppName	"Bouncy 0.3"
+#define szAuthor	"Written by Chris Arrowood, © 2003-2010"
 #define szPreview	"Bouncy Ball"
 
 
@@ -44,7 +44,7 @@ void PrintError(HWND hWnd, char szErrText[])
 
 void SetBallSpeed(int iSpeed){
 
-	deltaValue = 1 * (iSpeed+1);
+	deltaValue = 3 * (iSpeed+1);
 
 	if (fChildPreview){
 		if(deltaValue>1){
@@ -61,21 +61,6 @@ void SetBallSpeed(int iSpeed){
 	}else{
 		deltaY = deltaValue;
 	}
-}
-
-//sets the timer value
-int SetSpeed(int iSpeedValue){
-	int milliSecs;
-	int iSpeed = (((iSpeedValue+1)-6)) * (-1);
-	milliSecs = iSpeed * 2;
-
-	if (fChildPreview){
-		milliSecs = milliSecs/2;
-	}
-	
-	SetBallSpeed(iSpeedValue);
-
-	return milliSecs;
 }
 
 void EraseBall(HWND hwnd, HDC hdc) {
@@ -107,9 +92,13 @@ void UpdateBall(HWND hwnd) {
 	ballX += deltaX;
 	ballY += deltaY;
 
+	// Seed the random number generator
+    srand(GetTickCount());
+
 	if (ballX < 0) {
 		ballX = 0;
 		deltaX = deltaValue;
+		deltaY = (rand()%5)-1;  //adds unpredictability to the balls "bounce"; Makes sure the ss covers the whole screen eventaully
 	} else if (ballX + bm.bmWidth > rc.right) {
 		ballX = rc.right - bm.bmWidth;
 		deltaX = -deltaValue;
@@ -118,6 +107,7 @@ void UpdateBall(HWND hwnd) {
 	if (ballY < 0) {
 		ballY = 0;
 		deltaY = deltaValue;
+		deltaX = (rand()%5)-1;	//see note above re unpredictability
 	} else if (ballY + bm.bmHeight > rc.bottom) {
 		ballY = rc.bottom - bm.bmHeight;
 		deltaY = -deltaValue;

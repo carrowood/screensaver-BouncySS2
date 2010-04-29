@@ -1,4 +1,4 @@
-//Microsoft Developer Studio generated resource script.
+// Microsoft Visual C++ generated resource script.
 //
 #include "resource.h"
 
@@ -16,32 +16,28 @@
 // Neutral (Default) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_NEUD)
-#ifdef _WIN32
 LANGUAGE LANG_NEUTRAL, SUBLANG_DEFAULT
 #pragma code_page(1252)
-#endif //_WIN32
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // Bitmap
 //
 
-SMALLMASKBMP            BITMAP  MOVEABLE PURE   "ballmask_small.bmp"
-BALLBMP                 BITMAP  MOVEABLE PURE   "ball.bmp"
-SMALLBALLBMP            BITMAP  MOVEABLE PURE   "ball_small.bmp"
-MASKBMP                 BITMAP  MOVEABLE PURE   "ballmask.bmp"
+SMALLMASKBMP            BITMAP                  "ballmask_small.bmp"
+BALLBMP                 BITMAP                  "ball.bmp"
+SMALLBALLBMP            BITMAP                  "ball_small.bmp"
+MASKBMP                 BITMAP                  "ballmask.bmp"
 #endif    // Neutral (Default) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// English (United States) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
-#ifdef _WIN32
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 #pragma code_page(1252)
-#endif //_WIN32
 
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
@@ -49,18 +45,18 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 // TEXTINCLUDE
 //
 
-1 TEXTINCLUDE DISCARDABLE 
+1 TEXTINCLUDE 
 BEGIN
     "resource.h\0"
 END
 
-2 TEXTINCLUDE DISCARDABLE 
+2 TEXTINCLUDE 
 BEGIN
     "#include ""afxres.h""\r\n"
     "\0"
 END
 
-3 TEXTINCLUDE DISCARDABLE 
+3 TEXTINCLUDE 
 BEGIN
     "\r\n"
     "\0"
@@ -76,27 +72,25 @@ END
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDI_ICON1               ICON    DISCARDABLE     "ball.ico"
+IDI_ICON1               ICON                    "ball.ico"
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // Dialog
 //
 
-DLG_SCRNSAVECONFIGURE DIALOG DISCARDABLE  0, 0, 186, 115
-STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+DLG_SCRNSAVECONFIGURE DIALOGEX 0, 0, 186, 115
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Configuration"
-FONT 8, "MS Sans Serif"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,24,90,50,14
     PUSHBUTTON      "Cancel",IDCANCEL,111,89,50,14
     LTEXT           "Slow",IDC_STATIC,24,24,23,8
     GROUPBOX        "Controls",IDC_STATIC,13,13,157,70
     LTEXT           "Fast",IDC_STATIC,137,24,23,8
-    CONTROL         "Show Info",IDC_SHOWINFO,"Button",BS_AUTOCHECKBOX | 
-                    WS_TABSTOP,24,63,48,10
-    CONTROL         "Slider1",IDC_SPEED,"msctls_trackbar32",TBS_BOTH | 
-                    WS_TABSTOP,29,34,127,25
+    CONTROL         "Show Info",IDC_SHOWINFO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,24,63,48,10
+    CONTROL         "Slider1",IDC_SPEED,"msctls_trackbar32",TBS_BOTH | WS_TABSTOP,29,34,127,25
 END
 
 
@@ -106,7 +100,7 @@ END
 //
 
 #ifdef APSTUDIO_INVOKED
-GUIDELINES DESIGNINFO DISCARDABLE 
+GUIDELINES DESIGNINFO
 BEGIN
     DLG_SCRNSAVECONFIGURE, DIALOG
     BEGIN
@@ -119,15 +113,14 @@ END
 #endif    // APSTUDIO_INVOKED
 
 
-#ifndef _MAC
 /////////////////////////////////////////////////////////////////////////////
 //
 // Version
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 0,0,0,3
+ PRODUCTVERSION 0,0,0,3
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -142,18 +135,14 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "Comments", "\0"
-            VALUE "CompanyName", "open source\0"
-            VALUE "FileDescription", "Before Dark Bouncy screen saver\0"
-            VALUE "FileVersion", "1, 0, 0, 1\0"
-            VALUE "InternalName", "Bouncy Screensaver\0"
-            VALUE "LegalCopyright", "Copyright © 2003\0"
-            VALUE "LegalTrademarks", "\0"
-            VALUE "OriginalFilename", "BouncySS.scr\0"
-            VALUE "PrivateBuild", "\0"
-            VALUE "ProductName", "Before Dark\0"
-            VALUE "ProductVersion", "1, 0, 0, 1\0"
-            VALUE "SpecialBuild", "\0"
+            VALUE "CompanyName", "open source"
+            VALUE "FileDescription", "Before Dark Bouncy screen saver"
+            VALUE "FileVersion", "0.0.0.3"
+            VALUE "InternalName", "Bouncy Screensaver"
+            VALUE "LegalCopyright", "Copyright © 2003-2010"
+            VALUE "OriginalFilename", "BouncySS.scr"
+            VALUE "ProductName", "Before Dark"
+            VALUE "ProductVersion", "0.0.0.3"
         END
     END
     BLOCK "VarFileInfo"
@@ -162,20 +151,18 @@ BEGIN
     END
 END
 
-#endif    // !_MAC
-
 
 /////////////////////////////////////////////////////////////////////////////
 //
 // String Table
 //
 
-STRINGTABLE DISCARDABLE 
+STRINGTABLE
 BEGIN
     1                       "Bouncy screen saver"
 END
 
-#endif    // English (U.S.) resources
+#endif    // English (United States) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
