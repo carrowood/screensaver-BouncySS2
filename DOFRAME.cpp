@@ -78,7 +78,7 @@ bool LoadGraphics(){
 
 void SetBallSpeed(int iSpeed){
 
-	deltaValue = 2 * (iSpeed+1);  //making this multiplier too high makes it "skip" and flicker
+	deltaValue = (iSpeed+1) * 5;  //making this multiplier too high makes it "skip" and flicker
 
 	if (fChildPreview){
 		if(deltaValue>1){
