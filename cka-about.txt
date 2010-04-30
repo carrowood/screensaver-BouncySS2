@@ -1,0 +1,3 @@
+BouncySS VS BouncySS2 in SVN
+BouncySS was the original and was created with Dev-C++ IDE
+BouncySS2 is the VS version and has many more enhancements. The original is obsolete.
