@@ -53,6 +53,29 @@ void PrintCoordinates(HDC hDC, bool bShowConfigEnabled){
 		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - iPosition, str, strlen(str));
 }
 
+bool LoadGraphics(){
+	//fChildPreview is defined in scrnsave.h and tells us if we are in preview mode
+	//hMainInstance is also declared there
+	if(!bGraphicsLoaded){
+		if (fChildPreview){
+			hbmBall = LoadBitmap(hMainInstance, "SMALLBALLBMP");
+			hbmMask = LoadBitmap(hMainInstance, "SMALLMASKBMP");
+			bGraphicsLoaded = true;
+		}else{
+			hbmBall = LoadBitmap(hMainInstance, "BALLBMP");
+			hbmMask = LoadBitmap(hMainInstance, "MASKBMP");
+			bGraphicsLoaded = true;
+		}
+
+
+		if (!hbmBall || !hbmMask) {
+		//if (hbmBall==0 || hbmMask==0) {			
+			return false;
+		}
+	}
+	return true;
+}
+
 void SetBallSpeed(int iSpeed){
 
 	deltaValue = 2 * (iSpeed+1);  //making this multiplier too high makes it "skip" and flicker
@@ -74,14 +97,6 @@ void SetBallSpeed(int iSpeed){
 	}
 }
 
-void EraseBall(HWND hwnd, HDC hdc) {
-	RECT rc;
-	rc.left = ballX;
-	rc.top = ballY;
-	rc.right = ballX + bm.bmWidth;
-	rc.bottom = ballY + bm.bmHeight;
-	FillRect(hdc, &rc, (HBRUSH)GetStockObject(BLACK_BRUSH));
-}
 
 void DrawBall(HDC hdc) {
 	HDC hdcMemory;
@@ -104,8 +119,8 @@ int CalculateRandomOffSet(int iOrigValue){
 
 	//only occasionally return a random, not every time; this lessens the unpredictability
 	//but still makes sure that the ss covers the whole screen eventaully
-	if ( i_rand > 5 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
-		//if the iOrigValue was negative then the rand value should be; This prevents it from bouncing in the same direction that it came from (unatural)
+	if ( i_rand > 10 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
+		//if the iOrigValue was negative then the rand value should be; This prevents it from bouncing in the same direction that it came from (unnatural)
 		if(iOrigValue>0){
 			return i_rand;
 		}else{
@@ -116,9 +131,7 @@ int CalculateRandomOffSet(int iOrigValue){
 	}
 }
 
-void UpdateBall(HWND hwnd) {
-	RECT rc;
-	GetClientRect(hwnd, &rc);
+void UpdateBall(RECT rc) {
 
 	ballX += deltaX;
 	ballY += deltaY;
@@ -145,39 +158,20 @@ void UpdateBall(HWND hwnd) {
 }
 
 // Draw my screensaver to the screen here
-void DrawFrame(HWND hWnd, TSaverSettings *ss)
+void DrawFrame(HDC hDC, TSaverSettings *ss, RECT rc)
 {
 	InitCommonControls();
-	HDC hDC = GetDC(hWnd); // Get the DC for the window
 
-	//fChildPreview is defined in scrnsave.h and tells us if we are in preview mode
-	//hMainInstance is also declared there
-	if(!bGraphicsLoaded){
-		if (fChildPreview){
-			hbmBall = LoadBitmap(hMainInstance, "SMALLBALLBMP");
-			hbmMask = LoadBitmap(hMainInstance, "SMALLMASKBMP");
-			bGraphicsLoaded = true;
-		}else{
-			hbmBall = LoadBitmap(hMainInstance, "BALLBMP");
-			hbmMask = LoadBitmap(hMainInstance, "MASKBMP");
-			bGraphicsLoaded = true;
-		}
+    // If we didn't get a DC for the window then bail
+    if (!hDC) return;
 
-
-		if (!hbmBall || !hbmMask) {
-		//if (hbmBall==0 || hbmMask==0) {
-			PrintError(hWnd, "Error in DrawFrame: Load of resources failed.");
-			return;
-		}
+	if(!LoadGraphics()){ 
+		//PrintError(hWnd, "Error in DrawFrame: Load of resources failed."); 
+		return;
 	}
 
 	GetObject(hbmBall, sizeof(bm), &bm);
 
-	
-    // If we didn't get a DC for the window then bail
-    if (!hDC)
-        return;
-	
 	if(ss->bShowConfig){
 		SetBkColor(hDC, RGB(0, 0, 0));
 		SetTextColor(hDC, RGB(120, 120, 120));
@@ -188,16 +182,61 @@ void DrawFrame(HWND hWnd, TSaverSettings *ss)
 	if(ss->bShowPosition) PrintCoordinates(hDC,ss->bShowConfig);
 
 	if (hbmBall && hbmMask) {
-
-		//SetSpeed(ss->iSpeed);
-		EraseBall(hWnd, hDC);
-		UpdateBall(hWnd);
+		UpdateBall(rc);
 		DrawBall(hDC);
-
-		ReleaseDC(hWnd, hDC);
 	}
-	
-    ReleaseDC(hWnd, hDC);
 }     
 
+void DrawFrameNoFlicker(HWND hWnd, TSaverSettings *ss){
+	RECT rc;
+    HDC hdcMem;
+    HBITMAP hbmMem;
+	HBITMAP hbmOld;
+    HBRUSH hbrBkGnd;
+
+
+	HDC hDC = GetDC(hWnd); // Get the DC for the window
+
+    // Get the size of the client rectangle.
+    GetClientRect(hWnd, &rc);
+
+    // Create a compatible DC.
+    hdcMem = CreateCompatibleDC(hDC);
+
+    // Create a bitmap big enough for our client rectangle.
+    hbmMem = CreateCompatibleBitmap(hDC, rc.right-rc.left, rc.bottom-rc.top);
+
+    // Select the bitmap into the off-screen DC.
+    hbmOld = (HBITMAP) SelectObject(hdcMem, hbmMem);
+	//SelectObject(hdcMem, hbmMem);
+
+    // Erase the background.
+    hbrBkGnd = CreateSolidBrush(BLACK_BRUSH);
+    FillRect(hdcMem, &rc, hbrBkGnd);
+    DeleteObject(hbrBkGnd);
+
+///////////  <my code>
+	DrawFrame(hdcMem,ss, rc);
+///////////   </my code>
+
+	 //
+    // Blt the changes to the screen DC.
+    //v
+
+    BitBlt(hDC,
+           rc.left, rc.top,
+           rc.right-rc.left, rc.bottom-rc.top,
+           hdcMem,
+           0, 0,
+           SRCCOPY);
+
+    //
+    // Done with off-screen bitmap and DC.
+    //
+
+    SelectObject(hdcMem, hbmOld);
+    DeleteObject(hbmMem);
+    DeleteDC(hdcMem);
+	DeleteDC(hDC);
+}
 

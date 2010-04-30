@@ -11,10 +11,11 @@
 ****************************************************************************/
 
 
-
 TSaverSettings::TSaverSettings() {}
 
 void TSaverSettings::ReadConfigRegistry(char szRegPath[]){ 
+	//set some defaults
+	bShowPosition=false;
 	bShowConfig=TRUE;
 	LONG res; HKEY skey; DWORD valtype, valsize, val;
 	res=RegOpenKeyEx(HKEY_CURRENT_USER,szRegPath,0,KEY_ALL_ACCESS,&skey);

@@ -102,7 +102,7 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 
 	case WM_TIMER:
         // Show a frame of our animation
-		DrawFrame(hWnd, ss);
+		DrawFrameNoFlicker(hWnd, ss);
 		return 0;
 	
     case WM_ERASEBKGND:        
