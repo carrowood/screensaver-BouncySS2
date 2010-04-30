@@ -110,7 +110,7 @@ LRESULT CALLBACK ScreenSaverProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPar
 		SetBallSpeed(ss->iSpeed);
 
 		// Tell windows to send us timer messages at 50ms intervals
-        wTimer = SetTimer(hWnd, 0, 300-((ss->iSpeed +1)*25), NULL);  
+        wTimer = SetTimer(hWnd, 0, 110-((ss->iSpeed +1)*10), NULL);  
 		break;       
 
     case WM_DESTROY:            /* message: window being destroyed */

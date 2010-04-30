@@ -55,7 +55,7 @@ void PrintCoordinates(HDC hDC, bool bShowConfigEnabled){
 
 void SetBallSpeed(int iSpeed){
 
-	deltaValue = 3 * (iSpeed+1);
+	deltaValue = 2 * (iSpeed+1);  //making this multiplier too high makes it "skip" and flicker
 
 	if (fChildPreview){
 		if(deltaValue>1){
@@ -105,7 +105,12 @@ int CalculateRandomOffSet(int iOrigValue){
 	//only occasionally return a random, not every time; this lessens the unpredictability
 	//but still makes sure that the ss covers the whole screen eventaully
 	if ( i_rand > 5 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
-		return i_rand;
+		//if the iOrigValue was negative then the rand value should be; This prevents it from bouncing in the same direction that it came from (unatural)
+		if(iOrigValue>0){
+			return i_rand;
+		}else{
+			return i_rand * -1;
+		}
 	}else{
 		return iOrigValue;
 	}
