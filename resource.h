@@ -19,17 +19,21 @@
 #define IDC_EDIT1                       1022
 #define IDC_CHECK1                      1023
 #define IDC_SHOWINFO                    1023
-#define IDC_SHOWINFO2                   1024
-#define IDC_SHOWPOSITION                1024
+#define IDC_RANDOMBALLCOLOR             1024
+#define IDC_MFCCOLORBUTTON1             1025
+#define IDC_FIXEDBALLCOLOR              1026
+#define IDC_RANDOMBALLSIZE              1027
+#define IDC_FIXEDBALLSIZE               1030
+#define IDC_SLIDER2                     1031
 #define DLG_SCRNSAVECONFIGURE           2003
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        131
+#define _APS_NEXT_RESOURCE_VALUE        132
 #define _APS_NEXT_COMMAND_VALUE         124
-#define _APS_NEXT_CONTROL_VALUE         1024
+#define _APS_NEXT_CONTROL_VALUE         1032
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

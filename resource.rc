@@ -13,26 +13,6 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// Neutral (Default) resources
-
-#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_NEUD)
-LANGUAGE LANG_NEUTRAL, SUBLANG_DEFAULT
-#pragma code_page(1252)
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// Bitmap
-//
-
-SMALLMASKBMP            BITMAP                  "ballmask_small.bmp"
-BALLBMP                 BITMAP                  "ball.bmp"
-SMALLBALLBMP            BITMAP                  "ball_small.bmp"
-MASKBMP                 BITMAP                  "ballmask.bmp"
-#endif    // Neutral (Default) resources
-/////////////////////////////////////////////////////////////////////////////
-
-
-/////////////////////////////////////////////////////////////////////////////
 // English (United States) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
@@ -79,19 +59,24 @@ IDI_ICON1               ICON                    "ball.ico"
 // Dialog
 //
 
-DLG_SCRNSAVECONFIGURE DIALOGEX 0, 0, 186, 126
+DLG_SCRNSAVECONFIGURE DIALOGEX 0, 0, 186, 176
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Configuration"
 FONT 8, "MS Sans Serif", 0, 0, 0x0
 BEGIN
-    DEFPUSHBUTTON   "OK",IDOK,24,97,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,111,96,50,14
+    DEFPUSHBUTTON   "OK",IDOK,22,155,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,109,154,50,14
     LTEXT           "Slow",IDC_STATIC,24,24,23,8
-    GROUPBOX        "Controls",IDC_STATIC,13,13,157,78
+    GROUPBOX        "Controls",IDC_STATIC,13,13,157,138
     LTEXT           "Fast",IDC_STATIC,137,24,23,8
-    CONTROL         "Show Version Info",IDC_SHOWINFO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,24,63,73,10
+    CONTROL         "Show Version Info",IDC_SHOWINFO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,24,137,73,10
     CONTROL         "Slider1",IDC_SPEED,"msctls_trackbar32",TBS_BOTH | WS_TABSTOP,29,34,127,25
-    CONTROL         "Show Position and Speed",IDC_SHOWPOSITION,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,24,78,97,10
+    CONTROL         "Random",IDC_RANDOMBALLCOLOR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,62,65,40,10
+    PUSHBUTTON      "Single Color",IDC_FIXEDBALLCOLOR,106,62,58,14,WS_DISABLED
+    LTEXT           "Ball Color:",IDC_STATIC,19,64,32,8
+    LTEXT           "Ball Size:",IDC_STATIC,19,85,30,8
+    CONTROL         "Random",IDC_RANDOMBALLSIZE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,62,85,43,10
+    CONTROL         "",IDC_FIXEDBALLSIZE,"msctls_trackbar32",TBS_AUTOTICKS | TBS_BOTH | WS_TABSTOP,105,79,59,19
 END
 
 
@@ -108,7 +93,7 @@ BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 179
         TOPMARGIN, 7
-        BOTTOMMARGIN, 119
+        BOTTOMMARGIN, 169
     END
 END
 #endif    // APSTUDIO_INVOKED

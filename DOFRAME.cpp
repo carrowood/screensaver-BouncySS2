@@ -3,23 +3,16 @@
 #include <commctrl.h>
 #include <stdio.h>
 #include "TSaverSettings.h"
+#include "Ball.h"
 
 #define szAppName	"Bouncy 0.3"
 #define szAuthor	"Written by Chris Arrowood, © 2003-2010"
 #define szPreview	"Bouncy Ball"
 
+bool initBalls = false;
+int ballCount = 10;
+Ball *balls[10];  //hard upper limit, check for nulls
 
-HBITMAP hbmBall, hbmMask;
-BITMAP bm;
-
-int ballX =0;
-int ballY = 0;
-
-int deltaValue = 4;
-int deltaX = 4;
-int deltaY = 4;
-bool bGraphicsLoaded = false;
-;
 
 // A simple routine to draw something on the screen
 void PrintError(HWND hWnd, char szErrText[])
@@ -42,118 +35,102 @@ void PrintError(HWND hWnd, char szErrText[])
 
 }
 
-void PrintCoordinates(HDC hDC, bool bShowConfigEnabled){
+void PrintCoordinates(HDC hDC, bool bShowConfigEnabled, Ball *ball){
 		char str[50];
 		int iPosition = 25;
 		if(bShowConfigEnabled) iPosition = 55;
-		sprintf(str, "%d,%d; Offset X,Y=%d,%-10d", ballX, ballY, deltaX, deltaY); 
+		sprintf(str, "%d,%d; Offset X,Y=%d,%-10d", ball->positionX, ball->positionY, ball->deltaX, ball->deltaY); 
 
 		SetBkColor(hDC, RGB(0, 0, 0));
 		SetTextColor(hDC, RGB(120, 120, 120));
 		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - iPosition, str, strlen(str));
 }
 
-bool LoadGraphics(){
-	//fChildPreview is defined in scrnsave.h and tells us if we are in preview mode
-	//hMainInstance is also declared there
-	if(!bGraphicsLoaded){
-		if (fChildPreview){
-			hbmBall = LoadBitmap(hMainInstance, "SMALLBALLBMP");
-			hbmMask = LoadBitmap(hMainInstance, "SMALLMASKBMP");
-			bGraphicsLoaded = true;
-		}else{
-			hbmBall = LoadBitmap(hMainInstance, "BALLBMP");
-			hbmMask = LoadBitmap(hMainInstance, "MASKBMP");
-			bGraphicsLoaded = true;
-		}
+void SetBallSpeed(int iSpeed, Ball *ball){
 
-
-		if (!hbmBall || !hbmMask) {
-		//if (hbmBall==0 || hbmMask==0) {			
-			return false;
-		}
-	}
-	return true;
-}
-
-void SetBallSpeed(int iSpeed){
-
-	deltaValue = (iSpeed+1) * 5;  //making this multiplier too high makes it "skip" and flicker
+	ball->deltaValue = (iSpeed+1) * 8;  //making this multiplier too high makes it "skip" and flicker
+	ball->deltaX = ball->deltaValue ;
+	ball->deltaY = ball->deltaValue ;
 
 	if (fChildPreview){
-		if(deltaValue>1){
-			deltaValue = deltaValue/2;
-		}
-	}
-	if(deltaX<0){
-		deltaX = deltaValue * (-1);
-	}else{
-		deltaX = deltaValue;
-	}
-	if(deltaY<0){
-		deltaY = deltaValue * (-1);
-	}else{
-		deltaY = deltaValue;
+		ball->deltaValue = ball->deltaValue/5;
+		ball->deltaX = ball->deltaValue ;
+		ball->deltaY = ball->deltaValue ;
 	}
 }
 
+void InitBalls(TSaverSettings *ss, RECT rc){
+	// Seed the random number generator; oly do this once, near the main.
+    srand(GetTickCount());
 
-void DrawBall(HDC hdc) {
-	HDC hdcMemory;
-	hdcMemory = CreateCompatibleDC(hdc);
-
-	SelectObject(hdcMemory, hbmMask);
-	BitBlt(hdc, ballX, ballY, bm.bmWidth, bm.bmHeight, hdcMemory, 0, 0, SRCAND);
-
-	SelectObject(hdcMemory, hbmBall);
-	BitBlt(hdc, ballX, ballY, bm.bmWidth, bm.bmHeight, hdcMemory, 0, 0, SRCPAINT);
-
-	DeleteDC(hdcMemory);
+	for(int i=0; i<ballCount; i++){
+		Ball *ball = new Ball();
+		if(ss->bRandomizeBallColor) {
+			ball->RandomizeColor();
+		}else{
+			ball->color = ss->FixedBallColor;
+		}
+		if(ss->bRandomizeBallSize) {
+			ball->RandomizeSize();
+		}else{
+			ball->size =  (ss->iFixedBallSize + 1) * 15;  //15-60
+		}
+		ball->RandomizeStartingPosition(rc);
+		balls[i] = ball;
+		SetBallSpeed(ss->iSpeed,balls[i]);
+	}
+	initBalls=true;
 }
 
 int CalculateRandomOffSet(int iOrigValue){
-	// Seed the random number generator
-    srand(GetTickCount());
 
-	int i_rand = (rand() % 49-24); //creates a random number tween -25 and 25
+	//int i_rand = (rand() % 11-5); //creates a random number tween -5 and 5
 
-	//only occasionally return a random, not every time; this lessens the unpredictability
-	//but still makes sure that the ss covers the whole screen eventaully
-	if ( i_rand > 10 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
-		//if the iOrigValue was negative then the rand value should be; This prevents it from bouncing in the same direction that it came from (unnatural)
-		if(iOrigValue>0){
-			return i_rand;
-		}else{
-			return i_rand * -1;
-		}
-	}else{
-		return iOrigValue;
+	//if ( i_rand > 4 ){  //the higher the number i am comparing the less likely to be random and the more drastic the offset
+	//	//if the iOrigValue was negative then the rand value should be; This prevents it from bouncing in the same direction that it came from (unnatural)
+	//	if(iOrigValue>1){  //0=never bounce back the way we came
+	//		return i_rand * 2;  //i multiply by two to make sure the offset is large; otherwise the ball goes up/down or side/side
+	//	}else{
+	//		return i_rand * 2 * -1;
+	//	}
+	//}else{
+	//	return iOrigValue;
+	//}
+
+
+	//makes sure that the ss covers the whole screen eventually;
+	int i_rand = (rand() % 2); //creates a random number tween 0 and 1
+	if(iOrigValue>0){ //if pos return pos; prevents bounceback
+		return iOrigValue + (rand() % 20);
+	}else{//if neg return neg; prevents bounceback
+		return iOrigValue + (rand() % 20) *-1;
 	}
+
 }
 
-void UpdateBall(RECT rc) {
+void UpdateBall(RECT rc, Ball *ball) {
 
-	ballX += deltaX;
-	ballY += deltaY;
+	ball->positionX += ball->deltaX;
+	ball->positionY += ball->deltaY;
 
-	if (ballX < 0) {
-		ballX = 0;
-		deltaX = deltaValue;
-		deltaY = CalculateRandomOffSet(deltaY);  //adds unpredictability to the balls "bounce"; 
-	} else if (ballX + bm.bmWidth > rc.right) {
-		ballX = rc.right - bm.bmWidth;
-		deltaX = -deltaValue;
-		deltaY = CalculateRandomOffSet(deltaY);  //adds unpredictability to the balls "bounce"; 
+	if (ball->positionX < 0) {
+		ball->positionX = 0;
+		ball->deltaX = ball->deltaValue;
+		ball->deltaY = CalculateRandomOffSet(ball->deltaY);  //adds unpredictability to the balls "bounce"; 
+	} else if (ball->positionX + ball->size  > rc.right) {
+		ball->positionX = rc.right - ball->size;
+		ball->deltaX = -ball->deltaValue;
+		ball->deltaY = CalculateRandomOffSet(ball->deltaY);  //adds unpredictability to the balls "bounce"; 
 	}
 
-	if (ballY < 0) {
-		ballY = 0;
-		deltaY = deltaValue;
-		deltaX = CalculateRandomOffSet(deltaX);	//see note above re unpredictability
-	} else if (ballY + bm.bmHeight > rc.bottom) {
-		ballY = rc.bottom - bm.bmHeight;
-		deltaY = -deltaValue;
-		deltaX = CalculateRandomOffSet(deltaX);	//see note above re unpredictability
+	if (ball->positionY < 0) {
+		ball->positionY = 0;
+		ball->deltaY = ball->deltaValue;
+		ball->deltaX = CalculateRandomOffSet(ball->deltaX);	//see note above re unpredictability
+	} else if (ball->positionY + ball->size > rc.bottom) {
+		ball->positionY = rc.bottom - ball->size;
+		ball->deltaY = -ball->deltaValue;
+		ball->deltaX = CalculateRandomOffSet(ball->deltaX);	//see note above re unpredictability
 	}
 }
 
@@ -165,13 +142,6 @@ void DrawFrame(HDC hDC, TSaverSettings *ss, RECT rc)
     // If we didn't get a DC for the window then bail
     if (!hDC) return;
 
-	if(!LoadGraphics()){ 
-		//PrintError(hWnd, "Error in DrawFrame: Load of resources failed."); 
-		return;
-	}
-
-	GetObject(hbmBall, sizeof(bm), &bm);
-
 	if(ss->bShowConfig){
 		SetBkColor(hDC, RGB(0, 0, 0));
 		SetTextColor(hDC, RGB(120, 120, 120));
@@ -179,12 +149,18 @@ void DrawFrame(HDC hDC, TSaverSettings *ss, RECT rc)
 		TextOut(hDC, 0, GetSystemMetrics(SM_CYSCREEN) - 25, szAuthor, strlen(szAuthor));
 	}
 
-	if(ss->bShowPosition) PrintCoordinates(hDC,ss->bShowConfig);
+	if(!initBalls) InitBalls(ss, rc);
 
-	if (hbmBall && hbmMask) {
-		UpdateBall(rc);
-		DrawBall(hDC);
+	for(int i=0; i<ballCount; i++){
+			if (fChildPreview){
+				balls[i]->size = 10;
+			}
+			UpdateBall(rc, balls[i]);
+			balls[i]->Draw(hDC);
 	}
+
+	//if(ss->bShowPosition) PrintCoordinates(hDC,ss->bShowConfig, ball);
+	
 }     
 
 void DrawFrameNoFlicker(HWND hWnd, TSaverSettings *ss){
@@ -235,8 +211,11 @@ void DrawFrameNoFlicker(HWND hWnd, TSaverSettings *ss){
     //
 
     SelectObject(hdcMem, hbmOld);
+	
     DeleteObject(hbmMem);
+    DeleteObject(hbmOld);
     DeleteDC(hdcMem);
 	DeleteDC(hDC);
+	DeleteObject(hbrBkGnd);
 }
 
