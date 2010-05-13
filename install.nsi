@@ -1,21 +1,25 @@
-
-
-!define MUI_PRODUCT "BouncySS" ;Define your own software name here
-!define MUI_VERSION "0.1" ;Define your own software version here
-
 !include "MUI.nsh"
   
 ;--------------------------------
-;Configuration
+;Languages
+ 
+  !insertmacro MUI_LANGUAGE "English"
+;--------------------------------
 
+;Configuration
   ;General
+  Name "BouncySS" ;Define your own software name here
   OutFile "setup.exe"
+  VIProductVersion "0.3.0.0"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "0.3.0"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "© Chris Arrowood"
+  VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "BouncySS Screen Saver"
 
   ;Folder selection page
-  InstallDir "$PROGRAMFILES\${MUI_PRODUCT}"
+  InstallDir "$PROGRAMFILES\BouncySS"
   
   ;Remember install folder
-  InstallDirRegKey HKCU "Software\${MUI_PRODUCT}" ""
+  InstallDirRegKey HKCU "Software\BouncySS" ""
 
 ;--------------------------------
 ;Modern UI Configuration
@@ -30,11 +34,6 @@
   
   !define MUI_UNINSTALLER
   !define MUI_UNCONFIRMPAGE
-  
-;--------------------------------
-;Languages
- 
-  !insertmacro MUI_LANGUAGE "English"
   
 ;--------------------------------
 ;Language Strings
@@ -53,7 +52,7 @@
 
   ;Things that need to be extracted on first (keep these lines before any File command!)
   ;Only useful for BZIP2 compression
-  !insertmacro MUI_RESERVEFILE_WELCOMEFINISHPAGE
+  ;!insertmacro MUI_RESERVEFILE_WELCOMEFINISHPAGE
 
 ;--------------------------------
 ;Installer Sections
@@ -67,7 +66,7 @@ Section "bouncy.scr" SecCopyUI
   File ".\BouncySS.zip"
   
   ;Store install folder
-  WriteRegStr HKCU "Software\${MUI_PRODUCT}" "" $INSTDIR
+  WriteRegStr HKCU "Software\BouncySS" "" $INSTDIR
     
   ;Create uninstaller
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -86,10 +85,10 @@ SectionEnd
 ;--------------------------------
 ;Descriptions
 
-!insertmacro MUI_FUNCTIONS_DESCRIPTION_BEGIN
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${SecCopyUI} $(DESC_SecCopyUI)
   !insertmacro MUI_DESCRIPTION_TEXT ${SecCopySource} $(DESC_SecCopySource)
-!insertmacro MUI_FUNCTIONS_DESCRIPTION_END
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 
 ;--------------------------------
@@ -105,8 +104,6 @@ Section "Uninstall"
 
   RMDir "$INSTDIR"
 
-  DeleteRegKey /ifempty HKCU "Software\${MUI_PRODUCT}"
-
-  !insertmacro MUI_UNFINISHHEADER
+  DeleteRegKey /ifempty HKCU "Software\BouncySS"
 
 SectionEnd
