@@ -84,13 +84,16 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 		 //how many positions (counting from 0)
 		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 4));
 		  SendDlgItemMessage(hWnd, IDC_FIXEDBALLSIZE, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 4));
+		  SendDlgItemMessage(hWnd, IDC_BALLCOUNT, TBM_SETRANGE,(WPARAM) TRUE,(LPARAM) MAKELONG(0, 9));
 
-		  //Sets the initial position
+		  //Sets the initial slider position
 		  SendDlgItemMessage(hWnd, IDC_SPEED, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iSpeed);
 		  SendDlgItemMessage(hWnd, IDC_FIXEDBALLSIZE, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iFixedBallSize);
+		  SendDlgItemMessage(hWnd, IDC_BALLCOUNT, TBM_SETPOS,(WPARAM) TRUE, (LPARAM) ss->iBallCount);
 
+		  //Set the initial state (checked or not)
 		  CheckDlgButton ( hWnd, IDC_RANDOMBALLCOLOR, ss->bRandomizeBallColor ? BST_CHECKED : BST_UNCHECKED );
-
+		  CheckDlgButton ( hWnd, IDC_RANDOMBALLCOUNT, ss->bRandomizeBallCount ? BST_CHECKED : BST_UNCHECKED );
 		  CheckDlgButton ( hWnd, IDC_RANDOMBALLSIZE, ss->bRandomizeBallSize ? BST_CHECKED : BST_UNCHECKED );
 
 		  CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );
@@ -98,6 +101,10 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 		  //disable the Ball Color Selection button if the Random btn is checked
 		hwndControl = GetDlgItem(hWnd, IDC_FIXEDBALLCOLOR );  //get the button
 		EnableWindow (hwndControl, !ss->bRandomizeBallColor);
+
+		  //disable the Ball Count Selection button if the Random btn is checked
+		hwndControl = GetDlgItem(hWnd, IDC_BALLCOUNT );  //get the button
+		EnableWindow (hwndControl, !ss->bRandomizeBallCount);
 
 		  //disable the Ball Size slider if the Random btn is checked
 		hwndControl = GetDlgItem(hWnd, IDC_FIXEDBALLSIZE );  //get the button
@@ -110,8 +117,10 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
             {
                 case IDOK:  // Save and exit the dialog
 					ss->iSpeed = SendDlgItemMessage ( hWnd, IDC_SPEED, TBM_GETPOS, 0, 0 );
+					ss->iBallCount = SendDlgItemMessage ( hWnd, IDC_BALLCOUNT, TBM_GETPOS, 0, 0 );
 					ss->iFixedBallSize = SendDlgItemMessage ( hWnd, IDC_FIXEDBALLSIZE, TBM_GETPOS, 0, 0 );
 					ss->bRandomizeBallColor = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLCOLOR ));
+					ss->bRandomizeBallCount = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLCOUNT ));
 					ss->bRandomizeBallSize = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLSIZE ));
 					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
 					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
@@ -120,6 +129,10 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 					break;
 				case IDC_FIXEDBALLCOLOR:
 					ss->FixedBallColor = GetColor(hWnd, ss->FixedBallColor);
+					break;
+				case IDC_RANDOMBALLCOUNT:
+					hwndControl = GetDlgItem(hWnd, IDC_BALLCOUNT );
+					EnableWindow (hwndControl, BST_CHECKED != IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLCOUNT));
 					break;
 				case IDC_RANDOMBALLCOLOR:
 					hwndControl = GetDlgItem(hWnd, IDC_FIXEDBALLCOLOR );

@@ -20,7 +20,16 @@
   
   ;Remember install folder
   InstallDirRegKey HKCU "Software\BouncySS" ""
-
+  
+  RequestExecutionLevel admin
+  
+  Page license
+  Page components 
+  Page directory
+  Page instfiles
+  UninstPage uninstConfirm
+  UninstPage instfiles
+  
 ;--------------------------------
 ;Modern UI Configuration
 
@@ -63,7 +72,8 @@ Section "bouncy.scr" SecCopyUI
   File ".\release\BouncySS.scr"
 
   SetOutPath "$INSTDIR"
-  File ".\BouncySS.zip"
+  File ".\release\BouncySS.zip"
+  File ".\release\BouncySS.scr"
   
   ;Store install folder
   WriteRegStr HKCU "Software\BouncySS" "" $INSTDIR
@@ -77,18 +87,26 @@ SectionEnd
 Section "BouncySS.zip" SecCopySource
 
   SetOutPath "$INSTDIR"
-  File ".\BouncySS.zip"
+  File ".\release\BouncySS.zip"
 
 SectionEnd
 
+Section "Start Menu Shortcuts"
+
+  CreateDirectory "$SMPROGRAMS\BouncySS"
+  CreateShortCut "$SMPROGRAMS\BouncySS\Uninstall.lnk" "$INSTDIR\uninstall.exe" "" "$INSTDIR\uninstall.exe" 0
+  CreateShortCut "$SMPROGRAMS\BouncySS\Run BouncySS.lnk" "$INSTDIR\BouncySS.scr" "" "$INSTDIR\BouncySS.scr" 0
+  ;CreateShortCut "$SMPROGRAMS\BouncySS\Configure BouncySS.lnk" "$INSTDIR\BouncySS.scr" "/c" "$INSTDIR\BouncySS.scr" 0
+  
+SectionEnd
 
 ;--------------------------------
 ;Descriptions
 
-!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecCopyUI} $(DESC_SecCopyUI)
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecCopySource} $(DESC_SecCopySource)
-!insertmacro MUI_FUNCTION_DESCRIPTION_END
+;!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+;!insertmacro MUI_DESCRIPTION_TEXT ${SecCopyUI} $(DESC_SecCopyUI)
+;!insertmacro MUI_DESCRIPTION_TEXT ${SecCopySource} $(DESC_SecCopySource)
+;!insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 
 ;--------------------------------
@@ -96,14 +114,21 @@ SectionEnd
 
 Section "Uninstall"
 
-  ;Add your stuff here
-
   Delete "$SYSDIR\BouncySS.scr"
+  Delete "$INSTDIR\BouncySS.scr"
   Delete "$INSTDIR\source.zip"
   Delete "$INSTDIR\Uninstall.exe"
 
+  
+  ; Remove directories used  
   RMDir "$INSTDIR"
-
+  RMDir "$SMPROGRAMS\BouncySS"
+  
+  ; Remove shortcuts, if any
+  Delete "$SMPROGRAMS\BouncySS\*.*"  
+  
   DeleteRegKey /ifempty HKCU "Software\BouncySS"
+  ;DeleteRegKey HKCU "Software\GPL\BeforeDark\Bouncy Ball Saver"
 
 SectionEnd
+

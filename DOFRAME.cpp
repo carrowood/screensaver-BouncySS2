@@ -39,7 +39,7 @@ void PrintCoordinates(HDC hDC, bool bShowConfigEnabled, Ball *ball){
 		char str[50];
 		int iPosition = 25;
 		if(bShowConfigEnabled) iPosition = 55;
-		sprintf(str, "%d,%d; Offset X,Y=%d,%-10d", ball->positionX, ball->positionY, ball->deltaX, ball->deltaY); 
+		sprintf_s(str, "%d,%d; Offset X,Y=%d,%-10d", ball->positionX, ball->positionY, ball->deltaX, ball->deltaY); 
 
 		SetBkColor(hDC, RGB(0, 0, 0));
 		SetTextColor(hDC, RGB(120, 120, 120));
@@ -60,8 +60,15 @@ void SetBallSpeed(int iSpeed, Ball *ball){
 }
 
 void InitBalls(TSaverSettings *ss, RECT rc){
+	if(initBalls) return;
 	// Seed the random number generator; oly do this once, near the main.
     srand(GetTickCount());
+
+	if(ss->bRandomizeBallCount) {
+		ballCount = rand() % 10 + 1;  //1-10
+	}else{
+		ballCount = ss->iBallCount + 1;  //1-10
+	}
 
 	for(int i=0; i<ballCount; i++){
 		Ball *ball = new Ball();

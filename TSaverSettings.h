@@ -10,9 +10,11 @@ public:
 	~TSaverSettings();
 	bool  bRandomizeBallSize;  
 	bool  bRandomizeBallColor;  
+	bool  bRandomizeBallCount;  
 	bool  bShowConfig;     // do we want to show ss info on screen as it runs?
 	int	  iSpeed;
 	int   iFixedBallSize;
+	int   iBallCount;
 	COLORREF  FixedBallColor;
 	void ReadConfigRegistry(char szRegPath[]);
 	void WriteConfigRegistry(char szRegPath[]);
