@@ -123,13 +123,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "open source"
-            VALUE "FileDescription", "Before Dark Bouncy screen saver"
+            VALUE "CompanyName", "Cybertivity"
+            VALUE "FileDescription", "Cybertivity Bouncy Balls screen saver"
             VALUE "FileVersion", "0.0.0.3"
             VALUE "InternalName", "Bouncy Screensaver"
             VALUE "LegalCopyright", "Copyright © 2003-2010"
             VALUE "OriginalFilename", "BouncySS.scr"
-            VALUE "ProductName", "Before Dark"
+            VALUE "ProductName", "Bouncy Balls Screen Saver"
             VALUE "ProductVersion", "0.0.0.3"
         END
     END
@@ -147,7 +147,7 @@ END
 
 STRINGTABLE
 BEGIN
-    1                       "Bouncy screen saver"
+    1                       "Bouncy Balls screen saver"
 END
 
 #endif    // English (United States) resources
