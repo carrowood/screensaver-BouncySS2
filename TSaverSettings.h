@@ -12,6 +12,7 @@ public:
 	bool  bRandomizeBallColor;  
 	bool  bRandomizeBallCount;  
 	bool  bShowConfig;     // do we want to show ss info on screen as it runs?
+	bool  bColorMorphs;
 	int	  iSpeed;
 	int   iFixedBallSize;
 	int   iBallCount;

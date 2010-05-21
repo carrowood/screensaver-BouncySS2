@@ -19,6 +19,7 @@ void TSaverSettings::ReadConfigRegistry(char szRegPath[]){
 	bRandomizeBallSize=TRUE;
 	bRandomizeBallCount=TRUE;
 	bShowConfig=TRUE;
+	bColorMorphs=TRUE;
 	FixedBallColor=RGB(255,0,0);
 	iSpeed = 2;
 	iFixedBallSize = 2;
@@ -40,6 +41,9 @@ void TSaverSettings::ReadConfigRegistry(char szRegPath[]){
 
 	res=RegQueryValueEx(skey,"Show Info",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) bShowConfig=val;
+
+	res=RegQueryValueEx(skey,"Color Morphs",0,&valtype,(LPBYTE)&val,&valsize);   
+	if (res==ERROR_SUCCESS) bColorMorphs=val;
 	
 	res=RegQueryValueEx(skey,"Speed",0,&valtype,(LPBYTE)&val,&valsize);   
 	if (res==ERROR_SUCCESS) iSpeed=val;
@@ -65,6 +69,7 @@ void TSaverSettings::WriteConfigRegistry(char szRegPath[]){
 	val=bRandomizeBallColor; RegSetValueEx(skey,"RandomizeBallColor",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=bRandomizeBallCount; RegSetValueEx(skey,"RandomizeBallCount",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=bShowConfig; RegSetValueEx(skey,"Show Info",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
+	val=bColorMorphs; RegSetValueEx(skey,"Color Morphs",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=iSpeed; RegSetValueEx(skey,"Speed",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=iBallCount; RegSetValueEx(skey,"BallCount",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));
 	val=iFixedBallSize; RegSetValueEx(skey,"FixedBallSize",0,REG_DWORD,(CONST BYTE*)&val,sizeof(val));

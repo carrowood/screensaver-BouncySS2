@@ -97,6 +97,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 		  CheckDlgButton ( hWnd, IDC_RANDOMBALLSIZE, ss->bRandomizeBallSize ? BST_CHECKED : BST_UNCHECKED );
 
 		  CheckDlgButton ( hWnd, IDC_SHOWINFO, ss->bShowConfig ? BST_CHECKED : BST_UNCHECKED );
+		  CheckDlgButton ( hWnd, IDC_COLORMORPHS, ss->bColorMorphs ? BST_CHECKED : BST_UNCHECKED );
 
 		  //disable the Ball Color Selection button if the Random btn is checked
 		hwndControl = GetDlgItem(hWnd, IDC_FIXEDBALLCOLOR );  //get the button
@@ -123,6 +124,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND hWnd, UINT Msg, WPARAM wParam, LPARA
 					ss->bRandomizeBallCount = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLCOUNT ));
 					ss->bRandomizeBallSize = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_RANDOMBALLSIZE ));
 					ss->bShowConfig = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_SHOWINFO ));
+					ss->bColorMorphs = (BST_CHECKED == IsDlgButtonChecked ( hWnd, IDC_COLORMORPHS ));
 					ss->WriteConfigRegistry(REGSTR_PATH_CONFIG);
 				case IDCANCEL:  // Exit the dialog
 					EndDialog(hWnd, 42);

@@ -72,10 +72,17 @@ void InitBalls(TSaverSettings *ss, RECT rc){
 
 	for(int i=0; i<ballCount; i++){
 		Ball *ball = new Ball();
+		//ball starting color
 		if(ss->bRandomizeBallColor) {
 			ball->RandomizeColor();
 		}else{
 			ball->color = ss->FixedBallColor;
+		}
+		//color morphing
+		if(ss->bRandomizeBallColor) {
+			ball->colorRDelta = ((rand() % 11) -5) ;  //-5 to 5
+			ball->colorGDelta = ((rand() % 11) -5) ;  //-5 to 5
+			ball->colorBDelta = ((rand() % 11) -5) ;  //-5 to 5
 		}
 		if(ss->bRandomizeBallSize) {
 			ball->RandomizeSize();
@@ -114,6 +121,39 @@ int CalculateRandomOffSet(int iOrigValue){
 	}
 
 }
+
+void UpdateBallColor(Ball *ball) {
+	int iRed = GetRValue(ball->color) + ball->colorRDelta;
+	int iGreen = GetGValue(ball->color) + ball->colorGDelta;
+	int iBlue = GetBValue(ball->color) + ball->colorBDelta;
+
+	if(iRed>255){
+		iRed=255;
+		ball->colorRDelta = ball->colorRDelta * -1;
+	}else if(iRed<0){
+		iRed=10; //not 0; bg is black already
+		ball->colorRDelta = ball->colorRDelta * -1;
+	}
+
+	if(iGreen>255){
+		iGreen=255;
+		ball->colorGDelta = ball->colorGDelta * -1;
+	}else if(iGreen<0){
+		iGreen=10; //not 0; bg is black already
+		ball->colorGDelta = ball->colorGDelta * -1;
+	}
+
+	if(iBlue>255){
+		iBlue=255;
+		ball->colorBDelta = ball->colorBDelta * -1;
+	}else if(iBlue<0){
+		iBlue=10; //not 0; bg is black already
+		ball->colorBDelta = ball->colorBDelta * -1;
+	}
+
+	ball->color = RGB(iRed, iGreen, iBlue);
+}
+
 
 void UpdateBall(RECT rc, Ball *ball) {
 
@@ -161,6 +201,9 @@ void DrawFrame(HDC hDC, TSaverSettings *ss, RECT rc)
 	for(int i=0; i<ballCount; i++){
 			if (fChildPreview){
 				balls[i]->size = 10;
+			}
+			if(ss->bColorMorphs){
+				UpdateBallColor(balls[i]);
 			}
 			UpdateBall(rc, balls[i]);
 			balls[i]->Draw(hDC);
